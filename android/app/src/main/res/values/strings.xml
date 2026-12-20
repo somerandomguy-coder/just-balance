@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Just Balance</string>
+    <string name="widget_set_up">Tap to set up</string>
+    <string name="widget_not_watching">Not watching alerts</string>
+    <string name="widget_updated">Updated %1$s</string>
+</resources>

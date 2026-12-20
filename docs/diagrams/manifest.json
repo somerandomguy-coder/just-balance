@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "preferences": {
+    "erd": "mermaid-erd"
+  },
+  "ignore": [
+    "test/**",
+    "android/app/src/test/**",
+    "android/app/src/main/res/**",
+    "README.md"
+  ],
+  "diagrams": [
+    {
+      "id": "parts",
+      "title": "How the parts connect",
+      "type": "mermaid-flowchart",
+      "file": "docs/diagrams/parts.flowchart.mmd",
+      "description": "Alerts in, one number out. Nothing leaves the phone.",
+      "sources": [
+        "android/app/src/main/AndroidManifest.xml",
+        "android/app/src/main/kotlin/**",
+        "lib/ledger.dart"
+      ],
+      "sources_hash": "sha256:cf5b98b81b7bc8a8"
+    },
+    {
+      "id": "alert",
+      "title": "When an alert arrives",
+      "type": "mermaid-sequence",
+      "file": "docs/diagrams/alert.sequence.mmd",
+      "description": "From the CommBank notification to the number on screen.",
+      "sources": [
+        "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/AlertListener.kt",
+        "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/AlertParser.kt",
+        "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/Ledger.kt",
+        "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/Store.kt"
+      ],
+      "sources_hash": "sha256:3ad702983aad1961"
+    },
+    {
+      "id": "log",
+      "title": "What is stored",
+      "type": "mermaid-erd",
+      "file": "docs/diagrams/log.erd.mmd",
+      "description": "The log's only table.",
+      "sources": [
+        "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/Store.kt"
+      ],
+      "sources_hash": "sha256:a0725c9b05180b6d"
+    }
+  ]
+}

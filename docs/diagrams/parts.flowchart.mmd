@@ -1,0 +1,24 @@
+%% How the parts connect: everything stays on the phone
+flowchart LR
+    bank[CommBank app] -- alert --> android[Android notifications]
+    others[Other apps] -- alerts --> android
+    you([You])
+
+    subgraph app [Just Balance, no internet permission]
+        listener[Alert listener]
+        log[("Log (SQLite)")]
+        ledger[Ledger: works out the balance]
+        parser[Alert parser: known wordings]
+        screen[Screen: number and log]
+        widget[Home screen widget]
+    end
+
+    android -- only CommBank is kept --> listener
+    listener -- codes hidden --> log
+    log --> ledger
+    ledger <--> parser
+    ledger --> screen
+    ledger --> widget
+    you -- types real balance --> screen
+    screen --> log
+    widget -- tap opens --> screen

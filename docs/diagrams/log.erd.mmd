@@ -1,0 +1,9 @@
+%% What is stored: one table, rows are only ever added
+erDiagram
+    EVENTS {
+        integer id PK
+        integer at "when it happened, in milliseconds"
+        text alert_key "Android's alert id, null for a typed balance"
+        integer stated_cents "the balance you typed, null for an alert"
+        text text "alert text or your note, unique with at and alert_key"
+    }

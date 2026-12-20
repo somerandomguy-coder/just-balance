@@ -1,0 +1,29 @@
+%% What happens when an alert arrives
+sequenceDiagram
+    autonumber
+    participant B as CommBank app
+    participant L as Alert listener
+    participant S as Log
+    participant P as Ledger and parser
+    participant V as Widget and open screen
+
+    B-)L: Notification posted
+    alt from another app, a group summary, or empty
+        L->>L: Ignore
+    else from CommBank
+        L->>S: Save text and time
+        S->>S: Hide account digits and codes
+        alt same alert seen within 10 seconds
+            S->>S: Drop the repeat
+        else new alert
+            S->>S: Add a row
+            S->>V: Something changed
+            V->>S: Ask for the ledger
+            S->>P: Every row
+            alt wording is known
+                P-->>V: Number changes, entry shows the amount
+            else wording is unknown
+                P-->>V: Number stays, entry shows "Not counted"
+            end
+        end
+    end
