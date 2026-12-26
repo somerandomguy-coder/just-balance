@@ -17,6 +17,10 @@ object AlertParser {
     private val rules = listOf(
         // You've been paid $12.34 into your account ending xxxx.
         Rule("""You['’]ve been paid $AMOUNT into your account ending \S+""", +1),
+        // $12.34 spent at Some Shop (Some Place). So far this month you've spent $56.78 on Eating Out.
+        Rule("""$AMOUNT spent at [^$]+\. So far this month you['’]ve spent $AMOUNT on [^$]+""", -1),
+        // $12.34 spent at Some Shop on Health.
+        Rule("""$AMOUNT spent at [^$]+ on [^$]+""", -1),
     )
 
     fun parse(text: String): Long? {
@@ -29,6 +33,11 @@ object AlertParser {
         }
         return null
     }
+
+    private val appUpdate = Regex("""(Download in progress|Update \d+% complete)\.?""")
+
+    /** The bank app updating itself. These aren't about money, so they are left out of the log. */
+    fun isAppUpdate(text: String): Boolean = appUpdate.matches(text.trim())
 
     private val moneyOrDigits = Regex("""\$[\d,]+(?:\.\d+)?|\d[\d,]*\.\d{2}\b|\d{4,}""")
 

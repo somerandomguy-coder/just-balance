@@ -29,7 +29,8 @@ data class Ledger(val balanceCents: Long?, val updatedAt: Long?, val newestFirst
     companion object {
         fun from(events: List<Event>): Ledger {
             var balance: Long? = null
-            val entries = events.sortedWith(compareBy({ it.at }, { it.id })).map { event ->
+            val shown = events.filter { it.statedCents != null || !AlertParser.isAppUpdate(it.text) }
+            val entries = shown.sortedWith(compareBy({ it.at }, { it.id })).map { event ->
                 val before = balance
                 if (event.statedCents != null) {
                     balance = event.statedCents

@@ -21,7 +21,7 @@
         "android/app/src/main/kotlin/**",
         "lib/ledger.dart"
       ],
-      "sources_hash": "sha256:cf5b98b81b7bc8a8"
+      "sources_hash": "sha256:19581d6cebb18d13"
     },
     {
       "id": "alert",
@@ -35,7 +35,7 @@
         "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/Ledger.kt",
         "android/app/src/main/kotlin/dev/nicholasnamle/just_balance/Store.kt"
       ],
-      "sources_hash": "sha256:3ad702983aad1961"
+      "sources_hash": "sha256:1be7d9577de69758"
     },
     {
       "id": "log",

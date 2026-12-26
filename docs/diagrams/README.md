@@ -66,6 +66,8 @@ sequenceDiagram
             S->>P: Every row
             alt wording is known
                 P-->>V: Number changes, entry shows the amount
+            else CommBank updating itself
+                P-->>V: Left out of the list
             else wording is unknown
                 P-->>V: Number stays, entry shows "Not counted"
             end

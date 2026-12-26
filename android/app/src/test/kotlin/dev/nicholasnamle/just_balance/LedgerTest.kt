@@ -35,6 +35,17 @@ class LedgerTest {
         assertEquals(70100L, ledger.balanceCents)
     }
 
+    @Test fun `purchases lower the balance and app updates are left out`() {
+        val ledger = Ledger.from(listOf(
+            stated(1, 10000),
+            Event(2, 2, text = "$30.00 spent at Some Shop. So far this month you've spent $90.00 on Shopping."),
+            Event(3, 3, text = "Download in progress."),
+        ))
+        assertEquals(7000L, ledger.balanceCents)
+        assertEquals(listOf("out", "start"), ledger.newestFirst.map { it.kind })
+        assertEquals(2L, ledger.updatedAt)
+    }
+
     @Test fun `an unknown alert is shown and changes nothing`() {
         val ledger = Ledger.from(listOf(stated(1, 10000), Event(2, 2, text = "Something new $9.00")))
         assertEquals(10000L, ledger.balanceCents)
