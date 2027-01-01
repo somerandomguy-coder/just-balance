@@ -1,25 +1,44 @@
 # Just Balance
 
-An Android app that does one thing: it reads CommBank alerts, keeps a private log, and shows one number.
+An Android app that does one thing: it reads CommBank alerts and shows one number, what you have left.
+
+![The app in light and dark: one big balance, and the log of alerts under it](docs/images/screen.webp)
+
+*The real screen with made-up amounts.*
 
 > Unofficial personal project. Not affiliated with or endorsed by CommBank.
 
-- You type in your balance once. After that, alerts move it up and down.
-- If the number is off, tap it and type the real one. The difference is logged as a correction.
-- An alert with unfamiliar wording is shown as "Not counted" and never guessed at.
-- The app has no internet permission. Account digits and login codes are hidden before anything is saved.
+- **Type your balance once.** After that, alerts move it up and down.
+- **Wrong number? Tap it** and type the real one. The difference is logged as a correction.
+- **It never guesses.** An alert with unfamiliar wording shows as "Not counted".
+- **It can't send your data anywhere.** The app has no internet permission, and it hides account digits and login codes before saving.
 
-The number is an estimate: payments that send no alert, such as some direct debits, need a correction.
+## How it works
 
-Diagrams: [docs/diagrams](docs/diagrams/README.md).
+```mermaid
+flowchart LR
+    bank([CommBank alert]) --> hide[Hide account digits and codes]
+    hide --> log[(Log on your phone)]
+    log --> known{Wording it knows?}
+    known -- yes --> number([Your balance])
+    known -- no --> skip([Not counted])
+```
+
+More detail in [docs/diagrams](docs/diagrams/README.md).
+
+## Before you try it
+
+- AI agents wrote the code. I haven't read it in depth yet.
+- The number is an estimate. Payments that send no alert, such as some direct debits, need a correction.
+- It only knows CommBank's alert wordings.
 
 ## Run it
 
 ```sh
 flutter test
-cd android && ./gradlew :app:testDebugUnitTest
 flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk
+cd android && ./gradlew :app:testDebugUnitTest
 ```
 
 Run the build once before the Gradle tests: it creates `gradlew`. Then open the app, set your balance and turn on notification access. If Android says the setting is restricted, go to the app's App info, open the ⋮ menu and choose **Allow restricted settings**.
@@ -33,6 +52,8 @@ The APK is signed with the debug key of the PC that built it. Installing one sig
 3. Install again. Old alerts with that wording are counted too, unless you've corrected the balance since.
 
 Never commit real alerts or amounts.
+
+**Built with** Flutter · Kotlin · SQLite
 
 ## License
 
