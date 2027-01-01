@@ -16,7 +16,7 @@ An Android app that does one thing: it reads CommBank alerts and shows one numbe
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     bank([CommBank alert]) --> hide[Hide account digits and codes]
     hide --> log[(Log on your phone)]
     log --> known{Wording it knows?}
